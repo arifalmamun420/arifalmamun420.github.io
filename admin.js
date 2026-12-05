@@ -1,0 +1,13 @@
+(()=>{
+ const status=document.getElementById('authStatus'),notice=document.getElementById('setupNotice');
+ if(!window.supabase||!window.SUPABASE_URL||window.SUPABASE_URL.startsWith('PASTE_')){status.textContent='Supabase is not configured yet.';return}
+ const db=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);
+ const $=id=>document.getElementById(id);let user=null;
+ $('login').onclick=async()=>{status.textContent='Signing in...';const {data,error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){status.textContent=error.message;return}user=data.user;notice.classList.add('hidden');$('editor').classList.remove('hidden');$('logout').hidden=false;status.textContent='Signed in.';load()};
+ $('logout').onclick=async()=>{await db.auth.signOut();user=null;$('editor').classList.add('hidden');$('logout').hidden=true;status.textContent='Signed out.'};
+ $('save').onclick=async()=>{if(!user)return;const row={title:$('title').value.trim(),description:$('description').value.trim(),tech:$('tech').value.trim(),link:$('link').value.trim(),user_id:user.id};if(!row.title){$('saveStatus').textContent='Please enter a project title.';return}const {error}=await db.from('projects').insert(row);$('saveStatus').textContent=error?error.message:'Project added. Refresh your public website to see it.';if(!error){$('title').value='';$('description').value='';$('tech').value='';$('link').value='';load()}};
+ $('clear').onclick=()=>['title','description','tech','link'].forEach(id=>$(id).value='');
+ async function load(){const {data,error}=await db.from('projects').select('*').order('created_at',{ascending:false});$('projects').innerHTML=error?error.message:(data||[]).map(p=>`<p>${esc(p.title)} <button class="outline" data-id="${p.id}">Delete</button></p>`).join('')||'<p class="muted">No projects added yet.</p>';document.querySelectorAll('[data-id]').forEach(b=>b.onclick=async()=>{if(!confirm('Delete this project?'))return;const {error}=await db.from('projects').delete().eq('id',b.dataset.id);$('saveStatus').textContent=error?error.message:'Deleted.';load()})}
+ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ db.auth.getSession().then(({data})=>{if(data.session){user=data.session.user;notice.classList.add('hidden');$('editor').classList.remove('hidden');$('logout').hidden=false;status.textContent='Session restored.';load()}});
+})();

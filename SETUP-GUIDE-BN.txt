@@ -1,0 +1,39 @@
+তোমার Admin Dashboard সেটআপ (একবার করতে হবে)
+
+এই ZIP-এ public portfolio এবং Admin Login + Projects add/delete dashboard আছে। Admin-টি Supabase-এর secure email/password login ও database ব্যবহার করে। GitHub Pages-এ শুধু static website থাকবে; Supabase database আলাদা backend হিসেবে কাজ করবে।
+
+A. Supabase account/project
+1) https://supabase.com/ এ গিয়ে account খুলে New project তৈরি করো।
+2) Project name দাও: arif-portfolio. Database password নিজের কাছে নিরাপদে রাখবে।
+3) Project তৈরি হলে Project Settings > API (কিংবা Connect/API keys) থেকে Project URL এবং anon/public বা publishable key কপি করো।
+4) ZIP-এর config.js খুলে PASTE_YOUR_SUPABASE_PROJECT_URL এবং PASTE_YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY জায়গায় নিজের URL/key বসিয়ে Save করো।
+   IMPORTANT: কখনো service_role/secret key website-এ দেবে না।
+
+B. Database বানানো
+1) Supabase Dashboard > SQL Editor > New query খোলো।
+2) ZIP-এর supabase-schema.sql ফাইল Notepad-এ খুলে সব SQL কপি করে SQL Editor-এ paste করো।
+3) Run চাপো।
+
+C. Admin account বানানো
+1) Supabase Dashboard > Authentication > Users > Add user.
+2) তোমার নিজের email ও শক্তিশালী password দিয়ে user তৈরি করো (নিজে account owner হবে)।
+3) Dashboard-এ public website-এর Admin link খুলে ওই email/password দিয়ে login করো।
+4) Projects অংশ থেকে project add/delete করতে পারবে। Public homepage-এ project list দেখাবে।
+
+D. GitHub Pages-এ publish
+1) ZIP Extract করো।
+2) GitHub-এ তোমার username.github.io নামে Public repository তৈরি করো।
+3) Extract করা folder-এর ভেতরের সব ফাইল/folder repository root-এ upload করো: index.html, admin.html, style.css, config.js, site.js, admin.js, supabase-schema.sql, assets folder।
+4) Commit changes করো।
+5) Repository Settings > Pages > Deploy from a branch > main > /(root) > Save.
+6) কিছুক্ষণ পর https://YOUR-USERNAME.github.io এবং https://YOUR-USERNAME.github.io/admin.html খোলো।
+
+E. নিজের ছবি ও CV
+- নিজের profile photo চাইলে আগে আমাকে পাঠাও; আমি সঠিকভাবে website-এ বসানোর জন্য file update করে দেব।
+- নিজের CV PDF assets folder-এ ঠিক এই নামে রাখবে: Arif-Al-Mamun-CV.pdf.
+- Public website-এ যেসব তথ্য/ফাইল দেবে, সেগুলো যে কেউ দেখতে বা download করতে পারে। Passport, NID, bank statement, visa papers, full home address বা private certificate numbers কখনো upload করবে না।
+
+বর্তমান সীমাবদ্ধতা
+- এই starter Admin Dashboard এখন project add/delete করতে পারে। Profile text, education, photo, certificates এবং CV upload করার editor এখনো যোগ করা হয়নি; চাইলে পরের ধাপে একে একে যুক্ত করা যাবে।
+- Contact button email app খোলে; message store করে না।
+- Supabase Free plan-এর limits/terms পরিবর্তন হতে পারে। Live করার আগে নিজের project dashboard-এ বর্তমান limits দেখে নিও।
