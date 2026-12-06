@@ -3,7 +3,7 @@
 
 window.SITE_CONFIG = {
   supabaseUrl: 'https://eyndnajsphmhtjmidhfr.supabase.co',
-  supabaseAnonKey: 'YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY',
+  supabaseAnonKey: 'sb_publishable_CiQTs5mHOn37Loa2xuDxUQ_3a7VpE8u',
   whatsappNumber: '8801922982606',
   ownerEmail: 'arifalmamun648@gmail.com',
   storageBucket: 'portfolio-media'
