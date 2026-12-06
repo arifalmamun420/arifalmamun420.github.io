@@ -1,39 +1,49 @@
-তোমার Admin Dashboard সেটআপ (একবার করতে হবে)
+MD ARIF AL MAMUN — WEBSITE SETUP (বাংলা)
+========================================
+এই ZIP-এ ওয়েবসাইটের Frontend, বাংলা/English switch, Photo Gallery, YouTube Video Gallery, Admin Login/Dashboard, visitor counter, service request save এবং Supabase backend schema আছে। এই ZIP-এ কোনো ব্যক্তিগত বা ডেমো ছবি রাখা হয়নি। আপনি Admin Dashboard থেকে নিজের পছন্দের ছবি আপলোড করবেন।
 
-এই ZIP-এ public portfolio এবং Admin Login + Projects add/delete dashboard আছে। Admin-টি Supabase-এর secure email/password login ও database ব্যবহার করে। GitHub Pages-এ শুধু static website থাকবে; Supabase database আলাদা backend হিসেবে কাজ করবে।
+গুরুত্বপূর্ণ সত্য:
+GitHub Pages একটি static hosting। তাই আপনার নিজের Supabase project-এর URL + public anon/publishable key, Admin user, WhatsApp number বসানো এবং SQL একবার চালানো ছাড়া Login/Upload/Visitor database চালু হবে না। Gmail alert-এর জন্য Resend key ও Edge Function deploy করতে হবে। এগুলো ছাড়া ১০০% live backend বলা সঠিক হবে না।
 
-A. Supabase account/project
-1) https://supabase.com/ এ গিয়ে account খুলে New project তৈরি করো।
-2) Project name দাও: arif-portfolio. Database password নিজের কাছে নিরাপদে রাখবে।
-3) Project তৈরি হলে Project Settings > API (কিংবা Connect/API keys) থেকে Project URL এবং anon/public বা publishable key কপি করো।
-4) ZIP-এর config.js খুলে PASTE_YOUR_SUPABASE_PROJECT_URL এবং PASTE_YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY জায়গায় নিজের URL/key বসিয়ে Save করো।
-   IMPORTANT: কখনো service_role/secret key website-এ দেবে না।
+ধাপ ১ — Supabase config
+1. Supabase Dashboard-এ আপনার আগের project খুলুন।
+2. Project Settings > API থেকে Project URL এবং anon/public/publishable key কপি করুন। service_role/secret key কখনো ব্যবহার করবেন না।
+3. এই ZIP-এর config.js খুলুন। YOUR_SUPABASE_PROJECT_URL এবং YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY বদলে আপনার URL/key দিন।
+4. whatsappNumber-এ দেশের কোডসহ আপনার WhatsApp নম্বর দিন; উদাহরণ: 88017XXXXXXXX (শুধু সংখ্যা)।
 
-B. Database বানানো
-1) Supabase Dashboard > SQL Editor > New query খোলো।
-2) ZIP-এর supabase-schema.sql ফাইল Notepad-এ খুলে সব SQL কপি করে SQL Editor-এ paste করো।
-3) Run চাপো।
+ধাপ ২ — Database ও Storage
+1. Supabase > SQL Editor > New query খুলুন।
+2. supabase-schema.sql ফাইলের সব SQL কপি করে Run করুন।
+3. Supabase > Authentication > Users থেকে আপনার নিজের email দিয়ে একটি user তৈরি করুন এবং শক্তিশালী password দিন। Public sign-up চালু করবেন না।
+4. Storage-এ portfolio-media bucket তৈরি হয়ে যাবে SQL থেকে।
 
-C. Admin account বানানো
-1) Supabase Dashboard > Authentication > Users > Add user.
-2) তোমার নিজের email ও শক্তিশালী password দিয়ে user তৈরি করো (নিজে account owner হবে)।
-3) Dashboard-এ public website-এর Admin link খুলে ওই email/password দিয়ে login করো।
-4) Projects অংশ থেকে project add/delete করতে পারবে। Public homepage-এ project list দেখাবে।
+ধাপ ৩ — Upload to GitHub Pages
+1. ZIP Extract করুন।
+2. GitHub repo arifalmamun420.github.io খুলুন।
+3. পুরোনো ফাইলগুলোর backup রাখুন। নতুন ZIP-এর সব ফাইল repo-র root-এ upload করে commit করুন।
+4. GitHub Settings > Pages-এ main branch / root সিলেক্ট আছে নিশ্চিত করুন।
+5. https://arifalmamun420.github.io/ খুলে পরীক্ষা করুন।
 
-D. GitHub Pages-এ publish
-1) ZIP Extract করো।
-2) GitHub-এ তোমার username.github.io নামে Public repository তৈরি করো।
-3) Extract করা folder-এর ভেতরের সব ফাইল/folder repository root-এ upload করো: index.html, admin.html, style.css, config.js, site.js, admin.js, supabase-schema.sql, assets folder।
-4) Commit changes করো।
-5) Repository Settings > Pages > Deploy from a branch > main > /(root) > Save.
-6) কিছুক্ষণ পর https://YOUR-USERNAME.github.io এবং https://YOUR-USERNAME.github.io/admin.html খোলো।
+ধাপ ৪ — Admin
+Website-এর footer-এর Admin link অথবা /admin.html খুলুন। Supabase-এ তৈরি করা email/password দিয়ে login করুন। Dashboard থেকে photo upload/delete, YouTube video add/delete, project add/delete, service requests এবং visitor count দেখতে পারবেন।
 
-E. নিজের ছবি ও CV
-- নিজের profile photo চাইলে আগে আমাকে পাঠাও; আমি সঠিকভাবে website-এ বসানোর জন্য file update করে দেব।
-- নিজের CV PDF assets folder-এ ঠিক এই নামে রাখবে: Arif-Al-Mamun-CV.pdf.
-- Public website-এ যেসব তথ্য/ফাইল দেবে, সেগুলো যে কেউ দেখতে বা download করতে পারে। Passport, NID, bank statement, visa papers, full home address বা private certificate numbers কখনো upload করবে না।
+ধাপ ৫ — Notification
+- Admin Dashboard-এ Enable browser notifications চাপুন এবং Allow দিন। এটি ঐ browser-এ সাইট খোলা থাকা অবস্থায় browser notification permission দেয়; browser বন্ধ থাকলেও push আসার জন্য Web Push/VAPID server setup আলাদা লাগে।
+- Gmail alert: supabase/functions/notify-owner/index.ts Edge Function deploy করুন এবং RESEND_API_KEY ও OWNER_EMAIL secrets দিন। Resend account/domain verification লাগতে পারে। Database webhook/trigger দিয়ে visitor_events ও service_requests insert-এ function call configure করতে হবে। এটি ZIP-এ প্রস্তুত function template, কিন্তু আপনার account secrets ছাড়া deploy করা সম্ভব নয়।
 
-বর্তমান সীমাবদ্ধতা
-- এই starter Admin Dashboard এখন project add/delete করতে পারে। Profile text, education, photo, certificates এবং CV upload করার editor এখনো যোগ করা হয়নি; চাইলে পরের ধাপে একে একে যুক্ত করা যাবে।
-- Contact button email app খোলে; message store করে না।
-- Supabase Free plan-এর limits/terms পরিবর্তন হতে পারে। Live করার আগে নিজের project dashboard-এ বর্তমান limits দেখে নিও।
+ফটো/ভিডিও
+- ZIP-এ কোনো ছবি নেই। Admin Dashboard-এর Photo Gallery থেকে আপনার নিজের ছবি upload/delete করতে পারবেন।
+- Video Gallery-তে YouTube link যোগ করুন; বড় video সরাসরি GitHub-এ upload না করাই ভালো।
+
+Google-এ নাম দিয়ে খুঁজে পাওয়ার জন্য
+- Search Console-এ property https://arifalmamun420.github.io/ যোগ করে ownership verify করুন।
+- sitemap.xml submit করুন। Google indexing সময় নিতে পারে; সঙ্গে সঙ্গে প্রথম ফলাফলে আসার নিশ্চয়তা নেই।
+
+নিরাপত্তা
+- কখনো service_role key, password, OTP বা customer ID details website code-এ রাখবেন না।
+- এই সাইট visitor-এর ব্যক্তিগত নাম/ফোন/ঠিকানা গোপনে সংগ্রহ করে না; visitor count ও page path রাখে।
+
+ছবি যোগ করার নিয়ম:
+এই ZIP-এ আপনার কোনো ব্যক্তিগত ছবি রাখা হয়নি। ওয়েবসাইটে ডেমো ছবি দেখাবে না। Supabase সেটআপ শেষ করে Admin Dashboard-এ লগইন করুন, Photo Gallery অংশে গিয়ে নিজের পছন্দের ছবি নির্বাচন করে Upload Photos চাপুন। আপলোড করা ছবিগুলোই Public Gallery-তে দেখা যাবে।
+ভাষা পরিবর্তন:
+ওয়েবসাইটের উপরের Language তালিকা থেকে English অথবা বাংলা নির্বাচন করুন। পছন্দটি ব্রাউজারে সংরক্ষিত থাকবে।
